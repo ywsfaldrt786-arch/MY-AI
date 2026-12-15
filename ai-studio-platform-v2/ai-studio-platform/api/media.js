@@ -28,7 +28,7 @@ export default async function handler(req, res) {
 
     if (type === "image") {
       const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash-image",
+        model: "gemini-3.5-flash-lite",
         contents: cleanPrompt,
         config: {
           responseModalities: ["IMAGE", "TEXT"]
