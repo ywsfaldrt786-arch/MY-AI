@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI STUDIO</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="theme-dark">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-row">
+          <span class="brand-dot"></span>
+          <span id="brandTitle" class="brand-title">AI STUDIO</span>
+        </div>
+        <button id="newChatBtn" class="btn btn-primary full-width" type="button">
+          محادثة جديدة
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-label">جلسات سريعة</div>
+        <button id="newImageSessionBtn" class="btn btn-ghost full-width" type="button">
+          محادثة توليد صور
+        </button>
+        <button id="newVideoSessionBtn" class="btn btn-ghost full-width" type="button">
+          محادثة توليد فيديو
+        </button>
+      </div>
+
+      <div class="sidebar-section chats-grow">
+        <div class="section-label">المحادثات المحفوظة</div>
+        <div id="conversationsList" class="conversations-list"></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <label class="section-label" for="brandNameInput">تخصيص اسم المنصة</label>
+        <input
+          id="brandNameInput"
+          class="input-control"
+          type="text"
+          maxlength="32"
+          placeholder="اسم المنصة"
+        />
+
+        <div class="status-row">
+          <span class="status-indicator"></span>
+          <span>متصل وجاهز للعمل</span>
+        </div>
+
+        <button id="themeToggleBtn" class="btn btn-outline full-width" type="button">
+          الوضع الفاتح
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="top-bar">
+        <div class="top-bar-right">
+          <button id="toggleSidebarBtn" class="btn btn-outline btn-sm" type="button">
+            القائمة
+          </button>
+          <div>
+            <h1 id="activeChatTitle" class="chat-title">محادثة جديدة</h1>
+            <p id="activeChatSubtitle" class="chat-subtitle">
+              محادثة وتحليل وسائط — يمكنك أيضاً طلب توليد صورة أو فيديو مباشرة
+            </p>
+          </div>
+        </div>
+
+        <div class="top-bar-actions">
+          <select id="sessionModeSelect" class="select-control" aria-label="نوع المحادثة">
+            <option value="chat">محادثة وتحليل وسائط</option>
+            <option value="image_studio">توليد الصور</option>
+            <option value="video_studio">توليد الفيديو</option>
+          </select>
+          <button id="deleteChatBtn" class="btn btn-outline btn-sm" type="button">
+            حذف المحادثة
+          </button>
+        </div>
+      </header>
+
+      <section id="messagesContainer" class="messages-container" aria-live="polite"></section>
+
+      <footer class="composer-box">
+        <div id="attachmentPreview" class="attachment-preview hidden">
+          <span id="attachmentName" class="attachment-name"></span>
+          <button id="removeAttachmentBtn" class="btn btn-outline btn-xs" type="button">
+            إزالة
+          </button>
+        </div>
+
+        <form id="composerForm" class="composer-form">
+          <label for="mediaInput" class="btn btn-outline btn-sm file-label">
+            إرفاق ملف
+          </label>
+          <input
+            id="mediaInput"
+            type="file"
+            accept="image/*,video/*"
+            class="hidden-input"
+          />
+
+          <textarea
+            id="promptInput"
+            class="prompt-textarea"
+            rows="2"
+            placeholder="اكتب رسالتك، أو اطلب مثلاً: أنشئ لي صورة... أو أنشئ لي فيديو..."
+          ></textarea>
+
+          <button id="sendBtn" class="btn btn-primary" type="submit">
+            إرسال
+          </button>
+        </form>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

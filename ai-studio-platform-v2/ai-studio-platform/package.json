@@ -1,0 +1,11 @@
+{
+  "name": "nexus-ai-studio",
+  "version": "1.0.0",
+  "description": "منصة ذكاء اصطناعي متكاملة تدعم المحادثات المحفوظة، تحليل الوسائط، وتوليد الصور والفيديو",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "dependencies": {
+    "@google/genai": "latest"
+  }
+}
