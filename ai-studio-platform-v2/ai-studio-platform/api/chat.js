@@ -1,6 +1,8 @@
 import { GoogleGenAI } from "@google/genai";
 
 export default async function handler(req, res) {
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
@@ -13,9 +15,11 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { messages = [], media = null, mode = "chat" } = req.body || {};
-    const ai = new GoogleGenAI({ apiKey });
+    const body =
+      typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
+    const { messages = [], media = null, mode = "chat" } = body;
 
+    const ai = new GoogleGenAI({ apiKey });
     const contents = [];
 
     for (const msg of messages) {
@@ -31,7 +35,6 @@ export default async function handler(req, res) {
         ? String(media.data).split(",")[1]
         : String(media.data);
 
-      const lastIndex = contents.length - 1;
       const mediaPart = {
         inlineData: {
           mimeType: media.mimeType,
@@ -39,15 +42,13 @@ export default async function handler(req, res) {
         }
       };
 
+      const lastIndex = contents.length - 1;
       if (lastIndex >= 0 && contents[lastIndex].role === "user") {
         contents[lastIndex].parts.push(mediaPart);
       } else {
         contents.push({
           role: "user",
-          parts: [
-            { text: "قم بتحليل هذا الملف بدقة ووضوح." },
-            mediaPart
-          ]
+          parts: [{ text: "قم بتحليل هذا الملف بدقة ووضوح." }, mediaPart]
         });
       }
     }
@@ -58,17 +59,15 @@ export default async function handler(req, res) {
 
     const systemInstruction =
       mode === "video_studio"
-        ? "أنت مساعد متخصص في إخراج وتوليد المشاهد والسيناريوهات المرئية. قدم وصفاً بصرياً دقيقاً للمشهد، حركة الكاميرا، الإضاءة، والمدة، وأسئلة متابعة لتحسين المشهد."
+        ? "أنت مساعد متخصص في إخراج وتوليد المشاهد والسيناريوهات المرئية."
         : mode === "image_studio"
-        ? "أنت مساعد متخصص في تصميم وتوليد الصور. ساعد المستخدم في صياغة وصف بصري دقيق وتحسين تفاصيل الصورة."
-        : "أنت مساعد ذكاء اصطناعي عملي وواضح. أجب بدقة ومنهجية، وساعد في كتابة الأكواد، تحليل الصور والفيديو، وصياغة طلبات توليد الصور والفيديو عند الحاجة.";
+        ? "أنت مساعد متخصص في تصميم وتوليد الصور."
+        : "أنت مساعد ذكاء اصطناعي عملي وواضح.";
 
     const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
       contents,
-      config: {
-        systemInstruction
-      }
+      config: { systemInstruction }
     });
 
     const text =
