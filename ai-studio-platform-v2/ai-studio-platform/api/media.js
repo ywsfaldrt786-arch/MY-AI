@@ -1,6 +1,8 @@
 import { GoogleGenAI } from "@google/genai";
 
 export default async function handler(req, res) {
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
@@ -13,7 +15,9 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { type = "image", prompt = "" } = req.body || {};
+    const body =
+      typeof req.body === "string" ? JSON.parse(req.body || "{}") : req.body || {};
+    const { type = "image", prompt = "" } = body;
     const cleanPrompt = String(prompt || "").trim();
 
     if (!cleanPrompt) {

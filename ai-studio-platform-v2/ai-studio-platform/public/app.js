@@ -365,7 +365,14 @@ async function handleSend(e) {
         })
       });
 
-      const data = await res.json();
+      const rawBody = await res.text();
+      let data;
+      try {
+        data = JSON.parse(rawBody);
+      } catch {
+        throw new Error(rawBody || "رد غير صالح من السيرفر.");
+      }
+
       if (!res.ok) {
         throw new Error(data.error || "تعذر الاتصال بسيرفر الوسائط.");
       }
@@ -401,7 +408,14 @@ async function handleSend(e) {
         })
       });
 
-      const data = await res.json();
+      const rawBody = await res.text();
+      let data;
+      try {
+        data = JSON.parse(rawBody);
+      } catch {
+        throw new Error(rawBody || "رد غير صالح من السيرفر.");
+      }
+
       if (!res.ok) {
         throw new Error(data.error || "تعذر الاتصال بالسيرفر.");
       }
