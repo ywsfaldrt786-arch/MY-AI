@@ -65,7 +65,7 @@ export default async function handler(req, res) {
         : "أنت مساعد ذكاء اصطناعي عملي وواضح. أجب بدقة ومنهجية، وساعد في كتابة الأكواد، تحليل الصور والفيديو، وصياغة طلبات توليد الصور والفيديو عند الحاجة.";
 
     const response = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: "gemini-3.5-flash-lite",
       contents,
       config: { systemInstruction }
     });
